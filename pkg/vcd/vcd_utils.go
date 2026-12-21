@@ -98,7 +98,8 @@ func GetCursor(resp *http.Response) (string, error) {
 	cursorURI := ""
 	for _, linklet := range resp.Header["Link"] {
 		for _, l := range link.Parse(linklet) {
-			if l.Rel == "nextPage" {
+			// rel values are case-insensitive (RFC 8288), and link v1.3.0 lowercases them.
+			if strings.EqualFold(l.Rel, "nextPage") {
 				cursorURI = l.URI
 				break
 			}
