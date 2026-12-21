@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Read the `nextPage` link relation case-insensitively. Since `github.com/peterhellberg/link` v1.3.0 lowercases it, the DNAT cleaner read only the first page of rules.
+- Update `k8s.io/client-go` to v0.37.4 and `golang.org/x/net` to v0.64.0 to fix CVE-2026-124275 and the `x/net` findings of nancy.
 - The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
 
 ### Added
